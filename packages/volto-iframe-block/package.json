@@ -38,6 +38,7 @@
     "locales",
     "src",
     "!src/**/*.test.js",
+    "!src/**/*.stories.{js,jsx,ts,tsx}",
     "razzle.extend.js"
   ]
 }

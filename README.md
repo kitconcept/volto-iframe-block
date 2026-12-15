@@ -109,6 +109,19 @@ make acceptance-volto-dev-start    # or make acceptance-aurora-dev-start
 make acceptance-volto-test         # or make acceptance-aurora-test
 ```
 
+### Storybook
+
+The repository's Storybook is the Plone Aurora app's: it has the guides, the stories of the core and of the Aurora add-on, and shows the Volto app's Storybook, with the Volto add-on's stories, as a reference.
+
+```shell
+make storybook-start   # Both Storybooks, on http://localhost:6106
+make storybook-build   # Both, composed, in .storybook-build
+make storybook-test    # Every story of both: render, play functions, accessibility
+```
+
+The CI builds and tests both, and publishes them on GitHub Pages from `main`.
+See "Working on this Storybook" in its guides.
+
 Run `make help` to list all available commands.
 
 ## License

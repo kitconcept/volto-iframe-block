@@ -20,10 +20,18 @@ packages:
 configDependencies:
   '@plone/aurora': 1.0.0-alpha.38
 
-# Versions that Plone Aurora's catalog doesn't have.
+# Versions that Plone Aurora's catalog doesn't have: Storybook, for the app's
+# Storybook in `.storybook`, which also builds the stories of the core and of
+# the add-on. Keep `storybook` and every `@storybook/*` package at one exact
+# version: a Storybook that mixes versions fails to build.
 catalog:
-  # GitHub-flavored Markdown, which Plone Aurora's server needs at runtime:
-  # the version that `@plone/plate` installs already
+  '@storybook/addon-a11y': 10.4.0
+  '@storybook/addon-docs': 10.4.0
+  '@storybook/react-vite': 10.4.0
+  storybook: 10.4.0
+  # GitHub-flavored Markdown, which Plone Aurora's server needs at runtime,
+  # and the Storybook's guides, for their tables: the version that
+  # `@plone/plate` installs already
   remark-gfm: ^4.0.1
 
 # pnpm waits a day before it installs a new release (`minimumReleaseAge`).

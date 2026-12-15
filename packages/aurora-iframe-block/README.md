@@ -46,6 +46,7 @@ config.blocks.blocksConfig.iframe.validUrls = [
 ## Development
 
 This add-on is developed in the [plone-iframe-block](https://github.com/kitconcept/plone-iframe-block) repository, with a Plone Aurora app in `aurora/` and a demo backend. See its README to set up the development environment.
+To see the add-on's stories, run `make storybook-start` in `aurora/`, or in the repository's root to see them next to the Volto add-on's.
 
 ## License
 

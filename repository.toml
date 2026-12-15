@@ -25,6 +25,12 @@ type = "node-volto"
 path = "volto"
 changelog_package = "@kitconcept/volto-iframe-block"
 
+[[component]]
+name = "aurora"
+type = "node-aurora"
+path = "aurora"
+changelog_package = "@kitconcept/aurora-iframe-block"
+
 [[package]]
 type = "node-volto"
 name = "@kitconcept/volto-iframe-block"
@@ -37,12 +43,23 @@ components = ["volto"]
 publish = false
 
 [[package]]
+type = "node-aurora"
+name = "@kitconcept/aurora-iframe-block"
+path = "packages/aurora-iframe-block"
+code_path = "."
+changelog = "packages/aurora-iframe-block/CHANGELOG.md"
+towncrier.settings = "packages/aurora-iframe-block/towncrier.toml"
+components = ["aurora"]
+# Use trusted publishing for this package
+publish = false
+
+[[package]]
 type = "node"
 name = "@kitconcept/iframe-block-core"
 path = "packages/iframe-block-core"
 code_path = "src"
 changelog = "packages/iframe-block-core/CHANGELOG.md"
 towncrier.settings = "packages/iframe-block-core/towncrier.toml"
-components = ["volto"]
+components = ["volto", "aurora"]
 # Use trusted publishing for this package
 publish = false

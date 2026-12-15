@@ -1,0 +1,1 @@
+Added `@kitconcept/aurora-iframe-block`, the iFrame block for Plone Aurora, and a Plone Aurora app in `aurora` that develops it, with its acceptance tests, container image and place in the Docker Compose stack. @Humanaice

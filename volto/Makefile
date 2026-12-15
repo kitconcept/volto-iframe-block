@@ -82,8 +82,11 @@ core/packages/registry/dist: $(shell find core/packages/registry/src -type f)
 core/packages/components/dist: $(shell find core/packages/components/src -type f)
 	pnpm --filter @plone/components build
 
+../packages/iframe-block-core/dist: $(shell find ../packages/iframe-block-core/src -type f)
+	pnpm --filter @kitconcept/iframe-block-core build
+
 .PHONY: build-deps
-build-deps: core/packages/registry/dist core/packages/components/dist ## Build dependencies
+build-deps: core/packages/registry/dist core/packages/components/dist ../packages/iframe-block-core/dist ## Build dependencies
 
 .PHONY: i18n
 i18n: ## Sync i18n
@@ -104,6 +107,11 @@ lint: ## Lint, or catch and remove problems, in code base
 	pnpm lint
 	pnpm prettier
 	pnpm stylelint --allow-empty-input
+	pnpm typecheck
+
+.PHONY: typecheck
+typecheck: ## Type check the add-on with tsc
+	pnpm typecheck
 
 .PHONY: test
 test: ## Run unit tests

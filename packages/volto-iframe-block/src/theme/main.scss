@@ -38,26 +38,9 @@
   }
 }
 
-.block.iframe {
-  figure {
-    margin-right: auto;
-    margin-left: auto;
-
-    figcaption {
-      .credit {
-        display: flex;
-        align-items: center;
-        margin-top: 10px;
-        & > div {
-          margin-left: 4px;
-          * {
-            font-size: inherit;
-          }
-        }
-      }
-    }
-  }
-  iframe {
-    width: 100%;
-  }
+// The frame and its caption are styled by @kitconcept/iframe-block-core,
+// with no specificity: center the figure over the margins of Volto's theme.
+.block.iframe figure {
+  margin-right: auto;
+  margin-left: auto;
 }

@@ -31,9 +31,9 @@ env:
 
 jobs:
   # The packages are packed in the workspace of the app that installs them:
-  # volto-iframe-block in the Volto app.
+  # iframe-block-core and volto-iframe-block in the Volto app.
   volto-build:
-    name: "Volto: pack volto-iframe-block"
+    name: "Volto: pack iframe-block-core and volto-iframe-block"
     runs-on: ubuntu-latest
     timeout-minutes: 20
     defaults:
@@ -65,11 +65,16 @@ jobs:
           pnpm dlx mrs-developer missdev --no-config --fetch-https
           pnpm install --frozen-lockfile
 
+      # The core is published built: its package.json points to dist/.
+      - name: Build the core
+        run: pnpm --filter @kitconcept/iframe-block-core build
+
       - name: Pack
         id: pack
         run: |
           cp ../README.md ../packages/volto-iframe-block/
           mkdir -p dist
+          (cd ../packages/iframe-block-core && pnpm pack --pack-destination ../../volto/dist)
           (cd ../packages/volto-iframe-block && pnpm pack --pack-destination ../../volto/dist)
           echo "version=$(node -p 'require("../packages/volto-iframe-block/package.json").version')" >> "$GITHUB_OUTPUT"
 
@@ -106,6 +111,7 @@ jobs:
 
       # Pre-releases go to the dist-tag named after the pre-release id
       # (5.0.0-alpha.1 -> alpha); final versions go to latest.
+      # The core goes first, as the add-on depends on it.
       - name: Publish
         run: |
           publish() {
@@ -127,7 +133,7 @@ jobs:
             echo "Publishing $NAME@$VERSION with dist-tag $DIST_TAG"
             npm publish "$TARBALL" --access public --tag "$DIST_TAG"
           }
-          for package in volto-iframe-block; do
+          for package in iframe-block-core volto-iframe-block; do
             publish "$(ls ./dist/kitconcept-$package-*.tgz)"
           done
 
@@ -154,7 +160,7 @@ jobs:
             echo
             echo "| Package | Registry | Version | Publish |"
             echo "| --- | --- | --- | --- |"
-            for package in volto-iframe-block; do
+            for package in iframe-block-core volto-iframe-block; do
               NAME="@kitconcept/$package"
               ROW=$(link "$NAME" "$RESULT" \
                 "https://www.npmjs.com/package/$NAME/v/$VERSION")

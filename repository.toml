@@ -35,3 +35,14 @@ towncrier.settings = "packages/volto-iframe-block/towncrier.toml"
 components = ["volto"]
 # Use trusted publishing for this package
 publish = false
+
+[[package]]
+type = "node"
+name = "@kitconcept/iframe-block-core"
+path = "packages/iframe-block-core"
+code_path = "src"
+changelog = "packages/iframe-block-core/CHANGELOG.md"
+towncrier.settings = "packages/iframe-block-core/towncrier.toml"
+components = ["volto"]
+# Use trusted publishing for this package
+publish = false

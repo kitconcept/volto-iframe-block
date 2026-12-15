@@ -50,6 +50,10 @@ module.exports = {
           ['@plone/volto-slate', `${coreLocation}/packages/volto-slate/src`],
           ['@plone/registry', `${coreLocation}/packages/registry/src`],
           [
+            '@kitconcept/iframe-block-core',
+            `${projectRootPath}/../packages/iframe-block-core/src`,
+          ],
+          [
             '@kitconcept/volto-iframe-block',
             `${projectRootPath}/../packages/volto-iframe-block/src`,
           ],

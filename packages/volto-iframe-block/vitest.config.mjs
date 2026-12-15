@@ -67,6 +67,15 @@ export default ({
     alias: {
       '@plone/volto': path.join(voltoDir, 'src'),
       '@kitconcept/volto-iframe-block': path.resolve(__dirname, 'src'),
+      // The core is tested from its source, so the tests need no build of it.
+      '@kitconcept/iframe-block-core/styles.css': path.resolve(
+        __dirname,
+        '../iframe-block-core/src/styles.css',
+      ),
+      '@kitconcept/iframe-block-core': path.resolve(
+        __dirname,
+        '../iframe-block-core/src/index.ts',
+      ),
     },
   },
   test: {

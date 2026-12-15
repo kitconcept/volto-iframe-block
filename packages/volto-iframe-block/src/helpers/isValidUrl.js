@@ -1,5 +1,5 @@
 import config from '@plone/volto/registry';
-import { isEmpty } from 'lodash';
+import { isValidUrl as isAllowedUrl } from '@kitconcept/iframe-block-core';
 import { defineMessages } from 'react-intl';
 
 /**
@@ -17,14 +17,10 @@ export const toastError = defineMessages({
   },
 });
 
-export function isValidUrl(url, siteData) {
-  const patterns = config.blocks.blocksConfig.iframe.validUrls;
-
-  if (isEmpty(patterns)) {
-    return true;
-  } else if (patterns.some((pattern) => pattern.includes(url))) {
-    return true;
-  } else {
-    return false;
-  }
+/**
+ * Whether the iFrame block may embed `url`, given the `validUrls` of its
+ * block configuration.
+ */
+export function isValidUrl(url) {
+  return isAllowedUrl(url, config.blocks.blocksConfig.iframe?.validUrls);
 }

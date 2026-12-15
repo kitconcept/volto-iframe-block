@@ -1,0 +1,86 @@
+{
+  "@id": "/aurora",
+  "@type": "Plone Site",
+  "UID": "plone_site_root",
+  "allow_discussion": null,
+  "blocks": {
+    "main": {
+      "@type": "plate",
+      "value": [
+        {
+          "blockWidth": "default",
+          "children": [
+            {
+              "text": "iFrame Block for Plone"
+            }
+          ],
+          "type": "title"
+        },
+        {
+          "blockWidth": "narrow",
+          "children": [
+            {
+              "text": "This site shows the iFrame block of the plone-iframe-block add-ons. Edit a page and add it from the block chooser."
+            }
+          ],
+          "type": "p"
+        },
+        {
+          "blockWidth": "narrow",
+          "children": [
+            {
+              "text": "iFrame Block"
+            }
+          ],
+          "type": "h2"
+        },
+        {
+          "@type": "iframe",
+          "children": [
+            {
+              "text": ""
+            }
+          ],
+          "type": "ploneBlock",
+          "src": "https://www.openstreetmap.org/export/embed.html?bbox=7.0832%2C50.7247%2C7.1132%2C50.7407&layer=mapnik",
+          "title": "Map of Bonn",
+          "description": "An OpenStreetMap map, embedded with the iFrame block.",
+          "credit": {
+            "data": "<p>Map data © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors</p>"
+          },
+          "height": "450",
+          "blockWidth": "layout"
+        }
+      ]
+    }
+  },
+  "blocks_layout": {
+    "items": []
+  },
+  "contributors": [],
+  "creators": [
+    "admin"
+  ],
+  "description": "An iFrame block for Volto and Plone Aurora.",
+  "effective": null,
+  "expires": null,
+  "exportimport.constrains": {},
+  "exportimport.conversation": [],
+  "id": "aurora",
+  "is_folderish": true,
+  "items_total": 1,
+  "language": "##DEFAULT##",
+  "layout": "document_view",
+  "lock": {
+    "locked": false,
+    "stealable": true
+  },
+  "review_state": null,
+  "rights": "",
+  "subjects": [],
+  "title": "iFrame Block for Plone",
+  "type_title": "Plone Site",
+  "workflow_history": {},
+  "working_copy": null,
+  "working_copy_of": null
+}

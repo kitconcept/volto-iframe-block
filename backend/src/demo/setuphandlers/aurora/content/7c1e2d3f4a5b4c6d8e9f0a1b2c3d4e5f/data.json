@@ -1,0 +1,129 @@
+{
+  "@id": "/iframes",
+  "@type": "Document",
+  "UID": "7c1e2d3f4a5b4c6d8e9f0a1b2c3d4e5f",
+  "allow_discussion": null,
+  "blocks": {
+    "main": {
+      "@type": "plate",
+      "value": [
+        {
+          "blockWidth": "default",
+          "children": [
+            {
+              "text": "iFrames"
+            }
+          ],
+          "type": "title"
+        },
+        {
+          "blockWidth": "narrow",
+          "children": [
+            {
+              "text": "A map, wide"
+            }
+          ],
+          "type": "h2"
+        },
+        {
+          "@type": "iframe",
+          "children": [
+            {
+              "text": ""
+            }
+          ],
+          "type": "ploneBlock",
+          "src": "https://www.openstreetmap.org/export/embed.html?bbox=7.0832%2C50.7247%2C7.1132%2C50.7407&layer=mapnik",
+          "title": "Map of Bonn",
+          "description": "The center of Bonn, in Germany.",
+          "credit": {
+            "data": "<p>Map data © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors</p>"
+          },
+          "height": "450",
+          "blockWidth": "layout"
+        },
+        {
+          "blockWidth": "narrow",
+          "children": [
+            {
+              "text": "A map, centered, keeping its aspect ratio"
+            }
+          ],
+          "type": "h2"
+        },
+        {
+          "@type": "iframe",
+          "children": [
+            {
+              "text": ""
+            }
+          ],
+          "type": "ploneBlock",
+          "src": "https://www.openstreetmap.org/export/embed.html?bbox=-47.8925%2C-15.8050%2C-47.8525%2C-15.7850&layer=mapnik",
+          "title": "Map of Brasília",
+          "description": "The Esplanada dos Ministérios, in Brasília.",
+          "credit": {
+            "data": "<p>Map data © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors</p>"
+          },
+          "height": "400",
+          "preserveAspectRatio": true,
+          "calculatedAspectRatio": 1.55,
+          "blockWidth": "default"
+        }
+      ]
+    }
+  },
+  "blocks_layout": {
+    "items": []
+  },
+  "changeNote": "",
+  "contributors": [],
+  "created": "2026-12-14T12:00:00+00:00",
+  "creators": [
+    "admin"
+  ],
+  "description": "External pages embedded with the iFrame block, in each of its widths.",
+  "effective": "2026-12-14T12:00:00+00:00",
+  "exclude_from_nav": false,
+  "expires": null,
+  "exportimport.constrains": {},
+  "exportimport.conversation": [],
+  "id": "iframes",
+  "is_folderish": true,
+  "language": "##DEFAULT##",
+  "layout": "document_view",
+  "lock": {
+    "locked": false,
+    "stealable": true
+  },
+  "modified": "2026-12-14T12:00:00+00:00",
+  "nav_title": null,
+  "preview_caption_link": null,
+  "review_state": "published",
+  "rights": "",
+  "subjects": [],
+  "title": "iFrames",
+  "type_title": "Page",
+  "version": "current",
+  "versioning_enabled": true,
+  "workflow_history": {
+    "simple_publication_workflow": [
+      {
+        "action": null,
+        "actor": "admin",
+        "comments": "",
+        "review_state": "private",
+        "time": "2026-12-14T12:00:00+00:00"
+      },
+      {
+        "action": "publish",
+        "actor": "admin",
+        "comments": "",
+        "review_state": "published",
+        "time": "2026-12-14T12:00:00+00:00"
+      }
+    ]
+  },
+  "working_copy": null,
+  "working_copy_of": null
+}

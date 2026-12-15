@@ -12,6 +12,13 @@ compose = ["docker-compose.yml"]
 section = "Repository"
 settings = "towncrier.toml"
 
+# The demo backend: a Plone site per frontend, with example content. It has
+# no package of its own: the block needs nothing from the backend.
+[[component]]
+name = "backend"
+type = "python-plone"
+path = "backend"
+
 [[component]]
 name = "volto"
 type = "node-volto"

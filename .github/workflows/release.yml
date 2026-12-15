@@ -72,7 +72,6 @@ jobs:
       - name: Pack
         id: pack
         run: |
-          cp ../README.md ../packages/volto-iframe-block/
           mkdir -p dist
           (cd ../packages/iframe-block-core && pnpm pack --pack-destination ../../volto/dist)
           (cd ../packages/volto-iframe-block && pnpm pack --pack-destination ../../volto/dist)

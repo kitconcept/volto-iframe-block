@@ -44,3 +44,10 @@
   margin-right: auto;
   margin-left: auto;
 }
+
+// The credit is rich text, a paragraph in a `div`: Volto's theme gives the
+// paragraph a margin, which the core's `:where()` rule doesn't win over, and
+// which would lower the label below the line of the credit.
+.block.iframe .iframe-block__credit > div * {
+  margin: 0;
+}

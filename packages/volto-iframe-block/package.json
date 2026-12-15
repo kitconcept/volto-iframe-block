@@ -37,6 +37,7 @@
     "CHANGELOG.md",
     "locales",
     "src",
-    "!src/**/*.test.js"
+    "!src/**/*.test.js",
+    "razzle.extend.js"
   ]
 }

@@ -22,6 +22,9 @@ RUN --mount=type=cache,id=pnpm,target=/app/.pnpm-store,uid=1000 <<EOT
     rm package.json.temp
     pnpm dlx mrs-developer missdev --no-config --fetch-https
     pnpm install && pnpm build:deps
+    # The builder's `build:deps` builds Volto's packages only. The add-on
+    # imports the core from its build.
+    pnpm --filter @kitconcept/iframe-block-core build
     pnpm build
     # This is necessary because the build is trying to recreate the node_modules folder
     # by telling it to CI=1 it will just recreate them

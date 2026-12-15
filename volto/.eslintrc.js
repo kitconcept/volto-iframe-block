@@ -49,10 +49,9 @@ module.exports = {
           ['@plone/volto', `${coreLocation}/packages/volto/src`],
           ['@plone/volto-slate', `${coreLocation}/packages/volto-slate/src`],
           ['@plone/registry', `${coreLocation}/packages/registry/src`],
-          ['@kitconcept/volto-light-theme', './packages/volto-light-theme/src'],
           [
             '@kitconcept/volto-iframe-block',
-            `${projectRootPath}/packages/volto-iframe-block/src`,
+            `${projectRootPath}/../packages/volto-iframe-block/src`,
           ],
           ...addonAliases,
         ],

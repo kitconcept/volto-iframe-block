@@ -1,57 +1,43 @@
 name: Storybook
+# The repository's Storybook, built from the repository's root, and, with
+# `deploy`, published on GitHub Pages from main.
 on:
-  push:
-    paths:
-      - "*.js"
-      - "*.json"
-      - "*.yaml"
-      - "packages/**"
-      - ".github/workflows/storybook.yml"
-
-env:
-  NODE_VERSION: 22.x
-
-permissions:
-  contents: write
+  workflow_call:
+    inputs:
+      node-version:
+        type: string
+        required: true
+      deploy:
+        type: boolean
+        default: false
 
 jobs:
-  build-and-deploy:
+  storybook:
+    name: Storybook
     runs-on: ubuntu-latest
+
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Use Node.js
-        uses: actions/setup-node@v4
+      - name: Main checkout
+        uses: actions/checkout@v7
         with:
-          node-version: ${{ env.NODE_VERSION }}
+          persist-credentials: false
 
-      - name: Enable corepack
-        run: npm i -g corepack@latest && corepack enable
+      # The repository's Makefile reads its settings with repoplone.
+      - name: Setup uv
+        uses: plone/meta/.github/actions/setup_uv@2.x
 
-      - name: Get pnpm store directory
-        shell: bash
-        run: |
-          echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
-
-      - uses: actions/cache@v4
-        name: Setup pnpm cache
+      - name: Setup the Volto app
+        uses: plone/meta/.github/actions/setup_frontend@2.x
         with:
-          path: ${{ env.STORE_PATH }}
-          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-pnpm-store-
+          node-version: ${{ inputs.node-version }}
+          working-directory: volto
 
-      - name: Install dependencies
-        run: make install
-
-      - name: Generate Storybook
-        run: |
-          make storybook-build
+      - name: Build the Storybook
+        run: make storybook-build
 
       - name: Deploy to GitHub pages
+        if: ${{ inputs.deploy }}
         uses: JamesIves/github-pages-deploy-action@v4
-        if: ${{ github.ref == 'refs/heads/main' }}
         with:
           branch: gh-pages
           folder: .storybook-build

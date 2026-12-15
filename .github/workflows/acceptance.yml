@@ -1,83 +1,69 @@
 name: Acceptance tests
-on:
-  push:
-    paths:
-      - "*.js"
-      - "*.json"
-      - "*.yaml"
-      - "cypress/**"
-      - "packages/**"
-      - ".github/workflows/acceptance.yml"
 
-env:
-  NODE_VERSION: 22.x
-  CYPRESS_RETRIES: 2
+# The Playwright acceptance tests of one frontend: the Volto app in `volto`,
+# or the Aurora app in `aurora`, against the acceptance backend.
+on:
+  workflow_call:
+    inputs:
+      name:
+        description: "Name of the frontend, for the job titles"
+        required: true
+        type: string
+      node-version:
+        type: string
+        required: true
+      working-directory:
+        type: string
+        required: true
+      frontend-url:
+        description: "Address of the production frontend that the tests run against"
+        type: string
+        required: true
 
 jobs:
-
   acceptance:
+    name: "${{ inputs.name }}: Acceptance tests"
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Use Node.js ${{ env.NODE_VERSION }}
-        uses: actions/setup-node@v4
+      - name: Main checkout
+        uses: actions/checkout@v7
         with:
-          node-version: ${{ env.NODE_VERSION }}
+          persist-credentials: false
 
-      - name: Enable corepack
-        run: npm i -g corepack@latest && corepack enable
-
-      - name: Get pnpm store directory
-        shell: bash
-        run: |
-          echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
-
-      - uses: actions/cache@v4
-        name: Setup pnpm cache
+      # The app's Makefile reads its settings with repoplone.
+      - name: Setup uv
+        uses: plone/meta/.github/actions/setup_uv@2.x
         with:
-          path: ${{ env.STORE_PATH }}
-          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-pnpm-store-
+          working-directory: '.'
 
-      - name: Cache Cypress Binary
-        id: cache-cypress-binary
-        uses: actions/cache@v4
+      - name: Setup codebase
+        uses: plone/meta/.github/actions/setup_frontend@2.x
         with:
-          path: ~/.cache/Cypress
-          key: binary-${{ env.NODE_VERSION }}-${{ hashFiles('pnpm-lock.yaml') }}
+          node-version: ${{ inputs.node-version }}
+          working-directory: ${{ inputs.working-directory }}
 
-      - name: Install dependencies
-        run: make install
+      - name: Install Playwright browsers
+        run: make install-acceptance
 
-      - name: Install Cypress if not in cache
-        if: steps.cache-cypress-binary.outputs.cache-hit != 'true'
-        working-directory: core/packages/volto
-        run: make cypress-install
-
-      - uses: JarvusInnovations/background-action@v1
+      - uses: JarvusInnovations/background-action@v2
         name: Start Servers
         with:
+          working-directory: ${{ inputs.working-directory }}
           run: |
             make ci-acceptance-backend-start &
             make acceptance-frontend-prod-start &
-          # your step-level and job-level environment variables are available to your commands as-is
-          # npm install will count towards the wait-for timeout
-          # whenever possible, move unrelated scripts to a different step
-          # to background multiple processes: add & to the end of the command
 
           wait-on: |
             http-get://localhost:55001/plone
-            http://localhost:3000
-          # IMPORTANT: to use environment variables in wait-on, you must use this form: ${{ env.VAR }}
-          # See wait-on section below for all resource types and prefixes
+            ${{ inputs.frontend-url }}
 
           tail: true # true = stderr,stdout
-          # This will allow you to monitor the progress live
 
           log-output-resume: stderr
-          # Eliminates previosuly output stderr log entries from post-run output
 
           wait-for: 10m
 
@@ -85,18 +71,14 @@ jobs:
 
           log-output-if: failure
 
-      - run: make ci-acceptance-test
+      - name: Run acceptance tests
+        run: make ci-acceptance-test
 
-      # Upload Cypress screenshots
-      - uses: actions/upload-artifact@v4
-        if: failure()
+      # Upload Playwright report and traces
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
         with:
-          name: cypress-screenshots-acceptance
-          path: acceptance/cypress/screenshots
-
-      # Upload Cypress videos
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: cypress-videos-acceptance
-          path: acceptance/cypress/videos
+          name: playwright-acceptance-report-${{ inputs.working-directory }}
+          path: |
+            ${{ inputs.working-directory }}/playwright-report
+            ${{ inputs.working-directory }}/acceptance/results

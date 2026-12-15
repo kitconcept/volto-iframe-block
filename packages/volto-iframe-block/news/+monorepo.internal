@@ -1,0 +1,1 @@
+Moved the add-on to the `kitconcept/plone-iframe-block` repository, which releases it with repoplone, set its `repository` in `package.json`, and listed the files it publishes. @Humanaice

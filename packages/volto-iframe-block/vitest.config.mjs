@@ -2,7 +2,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const voltoDir = path.resolve(__dirname, '../../core/packages/volto');
+const voltoDir = path.resolve(__dirname, '../../volto/core/packages/volto');
 
 // Stylesheets and icons are imported by the block configuration; the unit
 // tests only need their paths, so they are replaced with empty modules.
@@ -47,8 +47,19 @@ const resolveFromVolto = {
   },
 };
 
+// This package lives in `packages/`, outside the Volto app in `volto/`, so Vite
+// finds no workspace above it and serves only this package's files. Allow the
+// whole repository: the Volto app (Volto in `volto/core`, `node_modules`) and
+// the other packages.
+const server = {
+  fs: {
+    allow: [path.resolve(__dirname, '../..')],
+  },
+};
+
 export default ({
   plugins: [assetStub, resolveFromVolto],
+  server,
   esbuild: {
     jsx: 'automatic',
   },

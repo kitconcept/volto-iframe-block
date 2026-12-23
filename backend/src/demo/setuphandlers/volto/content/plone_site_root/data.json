@@ -1,0 +1,84 @@
+{
+  "@id": "/volto",
+  "@type": "Plone Site",
+  "UID": "plone_site_root",
+  "allow_discussion": null,
+  "blocks": {
+    "50833f08-abe1-5573-94ae-6db045e0c96f": {
+      "@type": "title"
+    },
+    "0d8a376b-66ac-52d2-8d27-5b206409a1f1": {
+      "@type": "slate",
+      "plaintext": "This site shows the iFrame block of the plone-iframe-block add-ons. Edit a page and add it from the block chooser.",
+      "value": [
+        {
+          "children": [
+            {
+              "text": "This site shows the iFrame block of the plone-iframe-block add-ons. Edit a page and add it from the block chooser."
+            }
+          ],
+          "type": "p"
+        }
+      ]
+    },
+    "6c9b9cb4-025f-5b7d-82d0-1a5c9b0fe4e9": {
+      "@type": "slate",
+      "plaintext": "iFrame Block",
+      "value": [
+        {
+          "children": [
+            {
+              "text": "iFrame Block"
+            }
+          ],
+          "type": "h2"
+        }
+      ]
+    },
+    "5bf69997-4271-56dd-ba19-85cb1a9774e6": {
+      "@type": "iframe",
+      "src": "https://www.openstreetmap.org/export/embed.html?bbox=7.0832%2C50.7247%2C7.1132%2C50.7407&layer=mapnik",
+      "title": "Map of Bonn",
+      "description": "An OpenStreetMap map, embedded with the iFrame block.",
+      "credit": {
+        "data": "<p>Map data © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors</p>"
+      },
+      "width": "wide",
+      "height": "450"
+    }
+  },
+  "blocks_layout": {
+    "items": [
+      "50833f08-abe1-5573-94ae-6db045e0c96f",
+      "0d8a376b-66ac-52d2-8d27-5b206409a1f1",
+      "6c9b9cb4-025f-5b7d-82d0-1a5c9b0fe4e9",
+      "5bf69997-4271-56dd-ba19-85cb1a9774e6"
+    ]
+  },
+  "contributors": [],
+  "creators": [
+    "admin"
+  ],
+  "description": "An iFrame block for Volto and Plone Aurora.",
+  "effective": null,
+  "expires": null,
+  "exportimport.constrains": {},
+  "exportimport.conversation": [],
+  "id": "volto",
+  "is_folderish": true,
+  "items_total": 1,
+  "language": "##DEFAULT##",
+  "layout": "document_view",
+  "lock": {
+    "locked": false,
+    "stealable": true
+  },
+  "review_state": null,
+  "rights": "",
+  "subjects": [],
+  "title": "iFrame Block for Plone",
+  "type_title": "Plone Site",
+  "workflow_history": {},
+  "working_copy": null,
+  "working_copy_of": null
+}

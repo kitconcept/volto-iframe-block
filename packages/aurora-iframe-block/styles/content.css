@@ -1,0 +1,24 @@
+@import '@kitconcept/iframe-block-core/styles.css';
+
+/*
+ * The iFrame block in Plone Aurora. Loaded inside the `plone-content` layer,
+ * in the Public UI and in the editor. The selectors stay inside `:where()`,
+ * so a theme overrides them.
+ */
+
+:where(.block-iframe__frame) {
+  width: 100%;
+}
+
+:where(.block-iframe__frame .iframe-block) {
+  margin: 0 auto;
+}
+
+:where(.block-iframe__frame .iframe-block__frame) {
+  display: block;
+  border: 0;
+}
+
+:where(.block-iframe__frame .iframe-block__caption) {
+  margin-top: var(--space-xs, 0.5rem);
+}

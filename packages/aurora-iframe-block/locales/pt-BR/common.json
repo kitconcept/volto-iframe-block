@@ -1,0 +1,8 @@
+{
+  "iframeBlock": {
+    "credit": "Crédito",
+    "urlLabel": "URL da página a incorporar",
+    "embed": "Incorporar",
+    "notAllowed": "Esta URL não é permitida."
+  }
+}

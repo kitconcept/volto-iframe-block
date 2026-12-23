@@ -1,0 +1,42 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guides/Allowed URLs" />
+
+# Allowed URLs
+
+An iFrame shows another site inside the page.
+A site can limit the pages that editors may embed with the block's `validUrls`, in the configuration of the block, in both frontends:
+
+```js
+// Volto: in the configuration of a project add-on
+config.blocks.blocksConfig.iframe.validUrls = [
+  'https://www.openstreetmap.org/export/embed.html?bbox=7.0832%2C50.7247%2C7.1132%2C50.7407&layer=mapnik',
+];
+
+// Plone Aurora: in the `install` function of a project add-on
+config.blocks.blocksConfig.iframe.validUrls = [
+  'https://www.openstreetmap.org/export/embed.html?bbox=7.0832%2C50.7247%2C7.1132%2C50.7407&layer=mapnik',
+];
+```
+
+With an empty list, the default, any URL is allowed.
+
+## How a URL is checked
+
+`isValidUrl`, in the core, allows a URL when **one of the `validUrls` contains the whole URL**, as the Volto add-on has always checked it.
+So list the complete addresses of the pages to embed: a prefix, such as `https://www.openstreetmap.org/`, doesn't allow the pages under it.
+
+| `validUrls` | URL | Allowed |
+| --- | --- | --- |
+| `[]` | Any | Yes |
+| `['https://example.org/map?id=1']` | `https://example.org/map?id=1` | Yes |
+| `['https://example.org/map?id=1']` | `https://example.org/map` | Yes: the entry contains it |
+| `['https://example.org/']` | `https://example.org/map?id=1` | No |
+
+## What the editors see
+
+- In the editor, a URL that isn't allowed isn't saved: Volto shows an error message, and Plone Aurora shows it under the field. See the `NotAllowedUrl` story of the Aurora add-on.
+- A block saved before its URL was removed from `validUrls` shows the same message in the editor, and nothing on the published page. See the `SavedUrlNotAllowed` story.
+- The `AllowedUrl` stories of both add-ons show the maps with a `validUrls` that lists them.
+
+The stories set `validUrls` with their `validUrls` parameter.

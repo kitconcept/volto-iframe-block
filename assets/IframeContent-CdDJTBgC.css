@@ -1,0 +1,1 @@
+:where(.iframe-block){margin-left:auto;margin-right:auto}:where(.iframe-block__frame){width:100%}:where(.iframe-block__credit){align-items:center;margin-top:10px;display:flex}:where(.iframe-block__credit>div){margin-left:4px}:where(.iframe-block__credit>div *){font-size:inherit;margin:0}

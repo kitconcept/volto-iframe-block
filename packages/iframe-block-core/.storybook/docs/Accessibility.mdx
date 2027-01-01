@@ -1,0 +1,30 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guides/Accessibility" />
+
+# Accessibility
+
+Every story passes the checks of the **Accessibility** panel, and the stories' tests fail on any violation: see [Working on this Storybook](?path=/docs/guides-working-on-this-storybook--docs).
+
+## The frame needs a title
+
+A screen reader announces a frame by its title, so WCAG asks for one ([technique H64](https://www.w3.org/WAI/WCAG22/Techniques/html/H64)).
+The block's **Title** is the frame's `title`, and the start of the caption.
+It isn't required, so a block without a title has an unnamed frame, which the Accessibility panel reports as `frame-title`: give every iFrame block a title that says what the page shows, such as "Map of Bonn".
+All the stories have one.
+
+## The caption
+
+- The frame and its caption are a `figure` and its `figcaption`.
+- The credit is rich text, after the label **Credit**, which each add-on translates: its links are links.
+
+## The editor
+
+- In Plone Aurora, the field that asks for the URL is labelled **URL of the page to embed**, and **Embed**, or <kbd>Enter</kbd>, saves it. The keys in the field stay in it: the page editor doesn't take them.
+- A URL that isn't allowed is announced: the message under the field is an `alert`.
+- A layer over the frame keeps it from taking the clicks that select the block. The layer is hidden from screen readers.
+
+## The embedded page
+
+The block can't make the embedded page accessible: its contents are the other site's.
+The stories' tests don't check the frames of other sites, such as the maps.

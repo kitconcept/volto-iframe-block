@@ -1,0 +1,36 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guides/Styling" />
+
+# Styling
+
+The styles come in two parts: the core's, which paint the frame and its caption in both frontends, and each add-on's, which place the block on the page and style its editor.
+
+## The core's styles
+
+`@kitconcept/iframe-block-core/styles.css` holds the figure, the frame and the credit.
+Its selectors are inside `:where()`, so a theme overrides them with any selector, without fighting their specificity.
+The Volto add-on loads it with its own styles, and the Aurora add-on imports it in its content styles.
+
+| Class | What it is |
+| --- | --- |
+| `.iframe-block` | The `figure`: centered, at most as wide as the block's `width`, which the core sets inline as its `max-width`. |
+| `.iframe-block__frame` | The `iframe`, as wide as the figure. Its height comes from the block's `height`, or from its aspect ratio. |
+| `.iframe-block__caption` | The `figcaption`. |
+| `.iframe-block__title`, `.iframe-block__description` | The title and the description of the caption. |
+| `.iframe-block__credit` | The label of the credit and the credit, on one line. |
+
+To restyle the block for a site, override these rules in the site's theme, after the add-on's styles.
+
+## In Plone Aurora
+
+The Aurora add-on's `styles/content.css` is loaded in the `plone-content` layer, in the Public UI and in the editor, and its `styles/cmsui.css` styles the block in the editor: the field that asks for the URL, and the layer over the frame.
+All their selectors are inside `:where()`.
+
+The block takes the width of Aurora's `blockWidth` setting, as every block: the frame is then at most as wide as the block's `width`, inside the block.
+The field and the button of the editor take the theme's `--border`, `--background`, `--foreground`, `--primary` and `--destructive` colours, and its `--radius-md`.
+
+## In Volto
+
+The Volto add-on's `theme/main.scss` places the block on the page, styles the field that asks for the URL in the editor, and keeps the credit on the line of its label over the margins of Volto's theme.
+A Volto theme overrides it as any add-on's styles, in its own `.less`, `.scss` or `.css`.

@@ -1,0 +1,8 @@
+{
+  "iframeBlock": {
+    "credit": "Credit",
+    "urlLabel": "URL der einzubettenden Seite",
+    "embed": "Einbetten",
+    "notAllowed": "Diese URL ist nicht erlaubt."
+  }
+}

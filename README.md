@@ -1,226 +1,129 @@
-# Volto iFrame Block (@kitconcept/volto-iframe-block)
+# iFrame Block for Plone (plone-iframe-block)
 
-A Volto add-on that provides an iFrame block for embedding external URLs in a Plone/Volto page.
+Add-ons with an iFrame block for embedding external pages in [Plone](https://plone.org) projects, for both [Volto](https://github.com/plone/volto) and [Plone Aurora](https://github.com/plone/aurora).
 
-[![npm](https://img.shields.io/npm/v/@kitconcept/volto-iframe-block)](https://www.npmjs.com/package/@kitconcept/volto-iframe-block)
-[![](https://img.shields.io/badge/-Storybook-ff4785?logo=Storybook&logoColor=white&style=flat-square)](https://kitconcept.github.io/volto-iframe-block/)
-[![Code analysis checks](https://github.com/kitconcept/volto-iframe-block/actions/workflows/code.yml/badge.svg)](https://github.com/kitconcept/volto-iframe-block/actions/workflows/code.yml)
-[![Unit tests](https://github.com/kitconcept/volto-iframe-block/actions/workflows/unit.yml/badge.svg)](https://github.com/kitconcept/volto-iframe-block/actions/workflows/unit.yml)
+[![CI](https://github.com/kitconcept/plone-iframe-block/actions/workflows/main.yml/badge.svg)](https://github.com/kitconcept/plone-iframe-block/actions/workflows/main.yml)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://kitconcept.com/kitconcept-white.svg">
   <img width="300" alt="kitconcept, GmbH" src="https://kitconcept.com/kitconcept-black.svg">
 </picture>
 
-## Screenshot
+**plone-iframe-block** is a monorepo that ships three npm packages, released together in the same version.
+A site installs the add-on of its frontend, Volto or Plone Aurora, which brings the shared core with it.
+Both add-ons store the same block data, so a page written in one frontend shows the same in the other.
 
-<img alt="Volto iFrame Block" src="https://github.com/user-attachments/assets/bda10986-2785-4a96-9c82-fcd4c45e8b87">
-
-## Screencast
-
-https://github.com/user-attachments/assets/6f5c85ca-4c09-4574-9bfa-6f1d106ba7c1
+| Package | Registry | Description |
+| --- | --- | --- |
+| [`@kitconcept/volto-iframe-block`](https://github.com/kitconcept/plone-iframe-block/tree/main/packages/volto-iframe-block) | [npm](https://www.npmjs.com/package/@kitconcept/volto-iframe-block) | Volto add-on: the block, its settings and its editor |
+| [`@kitconcept/aurora-iframe-block`](https://github.com/kitconcept/plone-iframe-block/tree/main/packages/aurora-iframe-block) | [npm](https://www.npmjs.com/package/@kitconcept/aurora-iframe-block) | Plone Aurora add-on: the block, its settings and its editor |
+| [`@kitconcept/iframe-block-core`](https://github.com/kitconcept/plone-iframe-block/tree/main/packages/iframe-block-core) | [npm](https://www.npmjs.com/package/@kitconcept/iframe-block-core) | Host-neutral URL check, frame layout and view shared by both add-ons |
 
 ## Features
 
-- **iFrame block** — Registers an `iframe` block that allows editors to embed any external URL inside an `<iframe>` on a Volto page.
-- **URL allowlist** — Supports a configurable `validUrls` list to restrict which URLs editors are permitted to embed, preventing misuse.
+- **iFrame block** (`iframe`): embeds the page at a URL in an `<iframe>`, with a title for screen readers, a description and a credit, with a height or the aspect ratio of the frame.
+- **URL allowlist**: a configurable `validUrls` list restricts the URLs that editors may embed.
+- The block publishes its schema and its documentation for the `@blocks-schema` endpoint of Volto 19.6 and later.
+
+No backend add-on is required.
+
+### Screenshot
+
+<img alt="Volto iFrame Block" src="https://github.com/user-attachments/assets/bda10986-2785-4a96-9c82-fcd4c45e8b87">
+
+### Screencast
+
+https://github.com/user-attachments/assets/6f5c85ca-4c09-4574-9bfa-6f1d106ba7c1
 
 ## Installation
 
-To install your project, you must choose the method appropriate to your version of Volto.
-
-
-### Volto 17 and earlier
-
-Create a new Volto project (you can skip this step if you already have one):
-
-```
-npm install -g yo @plone/generator-volto
-yo @plone/volto my-volto-project --addon @kitconcept/volto-iframe-block
-cd my-volto-project
-```
-
-Add `@kitconcept/volto-iframe-block` to your package.json:
-
-```JSON
-"addons": [
-    "@kitconcept/volto-iframe-block"
-],
-
-"dependencies": {
-    "@kitconcept/volto-iframe-block": "*"
-}
-```
-
-Download and install the new add-on by running:
-
-```
-yarn install
-```
-
-Start volto with:
-
-```
-yarn start
-```
-
-### Volto 18 and later
-
-Add `@kitconcept/volto-iframe-block` to your `package.json`:
-
-```json
-"dependencies": {
-    "@kitconcept/volto-iframe-block": "*"
-}
-```
-
-Add `@kitconcept/volto-iframe-block` to your `volto.config.js`:
-
-```javascript
-const addons = ['@kitconcept/volto-iframe-block'];
-```
-
-If this package provides a Volto theme, and you want to activate it, then add the following to your `volto.config.js`:
-
-```javascript
-const theme = '@kitconcept/volto-iframe-block';
-```
-
-## Test installation
-
-Visit http://localhost:3000/ in a browser, login, and check the awesome new features.
-
-## Block configuration
-
-`validUrls` allows you to restrict the use of the iFrame block by restricting the URLs that editors are allowed to embed in the `iframe`. If an unvalid URL is entered, an error is thrown.
-
-```js
-config.blocks.blocksConfig.iframe.validUrls = [''];
-```
-
-## Block schema and documentation
-
-The block publishes its schema and its documentation (`docs.block.md`) through the `@blocks-schema` endpoint of the Volto server. Support for this endpoint needs Volto 19.6 or later; older versions ignore the file.
+- For **Volto**, see [`packages/volto-iframe-block/README.md`](https://github.com/kitconcept/plone-iframe-block/blob/main/packages/volto-iframe-block/README.md).
+- For **Plone Aurora**, see [`packages/aurora-iframe-block/README.md`](https://github.com/kitconcept/plone-iframe-block/blob/main/packages/aurora-iframe-block/README.md).
 
 ## Development
 
-The development of this add-on is done in isolation using a new approach using pnpm workspaces and latest `mrs-developer` and other Volto core improvements.
-For this reason, it only works with pnpm and Volto 18 (currently in alpha).
-
-### Pre-requisites
-
--   [Node.js](https://6.docs.plone.org/install/create-project.html#node-js)
--   [Make](https://6.docs.plone.org/install/create-project.html#make)
--   [Docker](https://6.docs.plone.org/install/create-project.html#docker)
-
-### Make convenience commands
-
-Run `make help` to list the available commands.
+### Repository structure
 
 ```text
-help                             Show this help
-install                          Installs the add-on in a development environment
-start                            Starts Volto, allowing reloading of the add-on during development
-build                            Build a production bundle for distribution of the project with the add-on
-i18n                             Sync i18n
-ci-i18n                          Check if i18n is not synced
-format                           Format codebase
-lint                             Lint, or catch and remove problems, in code base
-release                          Release the add-on on npmjs.org
-release-dry-run                  Dry-run the release of the add-on on npmjs.org
-test                             Run unit tests
-ci-test                          Run unit tests in CI
-backend-docker-start             Starts a Docker-based backend for development
-storybook-start                  Start Storybook server on port 6006
-storybook-build                  Build Storybook
-acceptance-frontend-dev-start    Start acceptance frontend in development mode
-acceptance-frontend-prod-start   Start acceptance frontend in production mode
-acceptance-backend-start         Start backend acceptance server
-ci-acceptance-backend-start      Start backend acceptance server in headless mode for CI
-acceptance-test                  Start Cypress in interactive mode
-ci-acceptance-test               Run cypress tests in headless mode for CI
+plone-iframe-block/
+├── backend/                     # Demo Plone backend with example content for /volto and /aurora
+├── volto/                       # Volto app to develop and test @kitconcept/volto-iframe-block
+├── aurora/                      # Plone Aurora app to develop and test @kitconcept/aurora-iframe-block
+└── packages/
+    ├── iframe-block-core/       # @kitconcept/iframe-block-core
+    ├── volto-iframe-block/      # @kitconcept/volto-iframe-block
+    └── aurora-iframe-block/     # @kitconcept/aurora-iframe-block
 ```
 
-### Development environment set up
+### Prerequisites
 
-Install package requirements.
+- [uv](https://6.docs.plone.org/install/create-project-cookieplone.html#uv)
+- [Node.js 24 and pnpm](https://6.docs.plone.org/install/create-project.html#node-js) (via Corepack)
+- [Make](https://6.docs.plone.org/install/create-project-cookieplone.html#make)
+- [Git](https://6.docs.plone.org/install/create-project-cookieplone.html#git)
+- [Docker](https://docs.docker.com/get-started/get-docker/) (optional, for acceptance tests and the local stack)
+
+### Installation
 
 ```shell
+git clone git@github.com:kitconcept/plone-iframe-block.git
+cd plone-iframe-block
 make install
 ```
 
+You can also install each component on its own with `make backend-install`, `make volto-install`, and `make aurora-install`.
+
 ### Start developing
 
-Start the backend.
+Start the demo backend (serves the `/volto` and `/aurora` sites on http://localhost:8080):
 
 ```shell
-make backend-docker-start
+make backend-start
 ```
 
-In a separate terminal session, start the frontend.
+Then start one or both frontends in separate terminal sessions:
 
 ```shell
-make start
+make volto-start    # http://localhost:3000
+make aurora-start   # http://localhost:3100
 ```
 
-### Lint code
+To run the whole stack in Docker behind Traefik (`volto.plone-iframe-block.localhost` and `aurora.plone-iframe-block.localhost`), use `make stack-build` and `make stack-start`.
 
-Run ESlint, Prettier, and Stylelint in analyze mode.
+### Code quality and unit tests
 
 ```shell
-make lint
+make format    # Auto-fix formatting (backend, volto, aurora)
+make lint      # Lint and type check (backend, volto, aurora)
+make test      # Run unit tests (backend, volto, aurora)
+make i18n      # Sync / check translations (volto, aurora)
 ```
 
-### Format code
+### Acceptance tests
 
-Run ESlint, Prettier, and Stylelint in fix mode.
-
-```shell
-make format
-```
-
-### i18n
-
-Extract the i18n messages to locales.
-
-```shell
-make i18n
-```
-
-### Unit tests
-
-Run unit tests.
-
-```shell
-make test
-```
-
-### Run Cypress tests
-
-Run each of these steps in separate terminal sessions.
-
-In the first session, start the frontend in development mode.
-
-```shell
-make acceptance-frontend-dev-start
-```
-
-In the second session, start the backend acceptance server.
+Both frontends run Playwright acceptance tests against the same acceptance backend on port 55001:
 
 ```shell
 make acceptance-backend-start
+make acceptance-volto-dev-start    # or make acceptance-aurora-dev-start
+make acceptance-volto-test         # or make acceptance-aurora-test
 ```
 
-In the third session, start the Cypress interactive test runner.
+### Storybook
+
+The repository's Storybook is the Plone Aurora app's: it has the guides, the stories of the core and of the Aurora add-on, and shows the Volto app's Storybook, with the Volto add-on's stories, as a reference.
 
 ```shell
-make acceptance-test
+make storybook-start   # Both Storybooks, on http://localhost:6106
+make storybook-build   # Both, composed, in .storybook-build
+make storybook-test    # Every story of both: render, play functions, accessibility
 ```
+
+The CI builds and tests both, and publishes them on GitHub Pages from `main`.
+See "Working on this Storybook" in its guides.
+
+Run `make help` to list all available commands.
 
 ## License
 
 The project is licensed under the MIT license.
-
-## Credits and Acknowledgements 🙏
-
-Crafted with care by **[kitconcept GmbH](https://kitconcept.com)**. A special thanks to all contributors and supporters!

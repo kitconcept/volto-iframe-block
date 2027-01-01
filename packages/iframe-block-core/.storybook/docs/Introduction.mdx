@@ -1,0 +1,44 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction" />
+
+# plone-iframe-block frontend
+
+This Storybook is for developers who change or style the iFrame block of plone-iframe-block: in a site's theme, in an add-on of their own, or in plone-iframe-block itself.
+
+## Three packages, two Storybooks
+
+| Package | What it holds | In the sidebar |
+| --- | --- | --- |
+| `@kitconcept/iframe-block-core` | The URL check, the layout of the frame, and the published frame with its caption, with their styles, shared by both add-ons. | **Core** |
+| `@kitconcept/volto-iframe-block` | The block for Volto. | **Volto add-on** |
+| `@kitconcept/aurora-iframe-block` | The block for Plone Aurora. | **Aurora add-on** |
+
+This Storybook is the Aurora app's, in `aurora/`: it has the guides, the core's stories, and the Aurora add-on's.
+The Volto add-on's stories build in the Volto app's Storybook, in `volto/`, with Volto's tools, and this Storybook shows them in its sidebar.
+Both use the same maps and the same story names, so you can compare the block in Volto and in Aurora.
+
+## The block
+
+The block's id is `iframe` in both add-ons, and both store the same data, so a page written in one frontend shows the same in the other.
+
+| Field | What it does |
+| --- | --- |
+| `src` | The URL of the embedded page, checked against the block's `validUrls`: see [Allowed URLs](?path=/docs/guides-allowed-urls--docs). |
+| `title` | Names the frame for screen readers, and starts the caption. |
+| `description` | The text of the caption. |
+| `credit` | Rich text after the caption, such as the source of a map. Plone Aurora shows it, but has no field to edit it yet. |
+| `width` | The largest width of the frame: `center`, 620px; `wide`, 940px; `full`, 1440px. Plone Aurora sets the width of the block with its own `blockWidth`. |
+| `height` | The height of the frame, in pixels. |
+| `preserveAspectRatio` | Keeps the aspect ratio of the frame in the editor, `calculatedAspectRatio`, when the page is narrower. |
+
+## Where to make a change
+
+| You want to | Change it in |
+| --- | --- |
+| Restyle the frame or its caption, for one site | The site's theme: see [Styling](?path=/docs/guides-styling--docs). |
+| Limit the pages that editors may embed | The site's configuration: see [Allowed URLs](?path=/docs/guides-allowed-urls--docs). |
+| Change plone-iframe-block itself | The core for what both frontends share, an add-on for the rest: see [Working on this Storybook](?path=/docs/guides-working-on-this-storybook--docs). |
+
+The core knows neither Volto nor Aurora: each add-on passes it what it needs as props, such as the translated label of the credit.
+A change to the core changes both frontends; check the stories of both add-ons.

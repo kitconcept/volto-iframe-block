@@ -7,7 +7,7 @@ import clearSVG from '@plone/volto/icons/clear.svg';
 import React, { useState, useEffect, useRef } from 'react';
 import { defineMessages } from 'react-intl';
 import { toast } from 'react-toastify';
-import { useSelector } from 'react-redux';
+import { measureAspectRatio } from '@kitconcept/iframe-block-core';
 
 import {
   isValidUrl,
@@ -31,7 +31,6 @@ const IframeEdit = (props) => {
   const { data, intl } = props;
   const [url, setUrl] = useState('');
   const iframeRef = useRef(null);
-  const siteData = useSelector((state) => state.site?.data);
 
   const onChangeUrl = ({ target }) => {
     setUrl(target.value);
@@ -42,7 +41,7 @@ const IframeEdit = (props) => {
   };
 
   const onSubmitUrl = () => {
-    if (isValidUrl(url, siteData)) {
+    if (isValidUrl(url)) {
       props.onChangeBlock(props.block, {
         ...props.data,
         src: url,
@@ -68,10 +67,8 @@ const IframeEdit = (props) => {
   };
 
   const calculateAspectRatio = (iframe) => {
-    const rect = iframe.getBoundingClientRect();
-    let ratio = undefined;
-    if (rect.width > 0 && rect.height > 0 && data.preserveAspectRatio) {
-      ratio = rect.width / rect.height;
+    const ratio = measureAspectRatio(iframe);
+    if (ratio && data.preserveAspectRatio) {
       props.onChangeBlock(props.block, {
         ...props.data,
         calculatedAspectRatio: ratio,

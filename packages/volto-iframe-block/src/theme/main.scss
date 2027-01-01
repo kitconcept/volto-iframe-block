@@ -38,26 +38,16 @@
   }
 }
 
-.block.iframe {
-  figure {
-    margin-right: auto;
-    margin-left: auto;
+// The frame and its caption are styled by @kitconcept/iframe-block-core,
+// with no specificity: center the figure over the margins of Volto's theme.
+.block.iframe figure {
+  margin-right: auto;
+  margin-left: auto;
+}
 
-    figcaption {
-      .credit {
-        display: flex;
-        align-items: center;
-        margin-top: 10px;
-        & > div {
-          margin-left: 4px;
-          * {
-            font-size: inherit;
-          }
-        }
-      }
-    }
-  }
-  iframe {
-    width: 100%;
-  }
+// The credit is rich text, a paragraph in a `div`: Volto's theme gives the
+// paragraph a margin, which the core's `:where()` rule doesn't win over, and
+// which would lower the label below the line of the credit.
+.block.iframe .iframe-block__credit > div * {
+  margin: 0;
 }

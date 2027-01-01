@@ -1,0 +1,30 @@
+/*
+ * The iFrame block, without its layout: the frame fills the figure, which
+ * the block centers, and the credit follows its label on one line. The
+ * selectors are wrapped in :where(), so that a theme overrides them with any
+ * selector.
+ */
+
+:where(.iframe-block) {
+  margin-right: auto;
+  margin-left: auto;
+}
+
+:where(.iframe-block__frame) {
+  width: 100%;
+}
+
+:where(.iframe-block__credit) {
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+}
+
+:where(.iframe-block__credit > div) {
+  margin-left: 4px;
+}
+
+:where(.iframe-block__credit > div *) {
+  margin: 0;
+  font-size: inherit;
+}
